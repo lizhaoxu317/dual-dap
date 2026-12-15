@@ -1,5 +1,7 @@
 # dual-dap — CMSIS-DAP / AL-Link 双身份固件
 
+[![build](https://github.com/lizhaoxu317/dual-dap/actions/workflows/build.yml/badge.svg)](https://github.com/lizhaoxu317/dual-dap/actions/workflows/build.yml)
+
 **版本 1.0.1**
 
 STM32F103C6T6 / C8T6 单芯片 USB 调试与下载工具固件。一个 USB 口按身份提供两种功能：
@@ -95,7 +97,24 @@ SHA-256。**改了代码没重跑它，`firmware/` 里就是旧二进制。**
 可选宏：`-DENABLE_MSC`（U 盘，需同时把 `EXTRA_SRCS` 设为 `BSP/usb/config/msc.c`）、
 `-DSPI_DIAG`（SPI 引脚诊断，约 1.4KB）。
 
-## 四、烧录
+## 四、下载与烧录
+
+### 预编译固件
+
+不想装工具链，直接取发布页的产物：
+
+**[Releases → 最新版本](https://github.com/lizhaoxu317/dual-dap/releases/latest)**
+
+| 文件 | 适用板 |
+| --- | --- |
+| `STM32F103C6T6.bin` / `.hex` | 32KB Flash / 10KB RAM |
+| `STM32F103C8T6.bin` / `.hex` | 64KB Flash / 20KB RAM |
+| `MD5SUMS.txt` | 校验值 |
+
+两个 bin **不能互换**：参数页地址不同（C6T6 `0x08007C00`，C8T6 `0x0800F800`），
+按板子选对应文件。
+
+### 烧录命令
 
 ```bash
 pyocd flash -u <探针ID> -t stm32f103rc -f 250k \
