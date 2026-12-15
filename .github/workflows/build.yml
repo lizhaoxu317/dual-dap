@@ -24,9 +24,11 @@ jobs:
 
       - name: 安装 arm-none-eabi-gcc
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
-          arm-none-eabi-gcc --version | head -1
+          curl -fsSL -o /tmp/gcc.tar.xz \
+            https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi.tar.xz
+          tar -xJf /tmp/gcc.tar.xz -C "$HOME"
+          echo "$HOME/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin" >> "$GITHUB_PATH"
+          "$HOME/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc" --version | head -1
 
       - name: 编译 ${{ matrix.board }}
         run: bash gcc/build.sh ${{ matrix.board }}
