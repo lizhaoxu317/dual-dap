@@ -127,7 +127,7 @@ u8 PM_Scan(u8 *list, u8 max)
 	I2C_DELAY();
 	if(!PM_BusIdle()) return 0xFF;
 
-	for(addr=0x08; addr<=0x77; addr++)
+	for(addr=0x03; addr<=0x77; addr++)
 	{
 		if(PM_Probe(addr))
 		{

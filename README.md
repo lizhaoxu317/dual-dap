@@ -163,12 +163,8 @@ C6T6 靠 `-DJTAG_NO_SVF -DNO_CRC` 排除 SVF 播放器与 CRC 模块，否则超
 
 ## 八、已知限制
 
-1. AL-Link 使用 EP7 作为命令端点（F103 仅 EP0~EP7），上位机硬编码 0x08 则收不到命令
-2. 仅支持 SWD 烧录，无 USB 自更新
-3. C6T6 缺少 SVF、CRC、MSC，且无 SPI2 加速
-4. I2C 命令已在真实器件上验证；PMBus 专用命令（`pm vout/mon/dump`）基于同一套
-   SMBus 时序实现，**尚未在真实电源器件上验证**。首次使用先 `pm scan` 确认能扫到
-   地址，再 `pm dump` 对照芯片手册核对
+1. 仅支持 SWD 烧录，无 USB 自更新
+2. C6T6 缺少 SVF、CRC、MSC
 
 ## 九、许可
 

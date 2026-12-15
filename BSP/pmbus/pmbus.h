@@ -44,7 +44,7 @@
 void PM_Init(void);                                     //初始化 PC11/PC12 为开漏输出
 u8   PM_BusIdle(void);                                  //总线空闲检测（SDA/SCL 都为高返回 1）
 u8   PM_Probe(u8 addr7);                                //探测 7 位地址
-u8   PM_Scan(u8 *list, u8 max);                         //扫描 0x08~0x77，返回数量
+u8   PM_Scan(u8 *list, u8 max);                         //扫描 0x03~0x77，返回数量
 u8   PM_ReadByte(u8 addr7, u8 cmd, u8 *dat);            //读 1 字节
 u8   PM_ReadWord(u8 addr7, u8 cmd, u16 *dat);           //读 1 字（PMBus 低字节在前）
 u8   PM_ReadBlock(u8 addr7, u8 cmd, u8 *buf, u8 max);   //块读（字符串），返回长度
