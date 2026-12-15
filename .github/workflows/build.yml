@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 编译 ${{ matrix.board }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [ C6T6, C8T6 ]
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装 arm-none-eabi-gcc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+          arm-none-eabi-gcc --version | head -1
+
+      - name: 编译 ${{ matrix.board }}
+        run: bash gcc/build.sh ${{ matrix.board }}
+
+      - name: 体积
+        run: arm-none-eabi-size Build/GCC-${{ matrix.board }}/STM32F103${{ matrix.board }}.elf
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.board }}
+          path: |
+            Build/GCC-${{ matrix.board }}/STM32F103${{ matrix.board }}.bin
+            Build/GCC-${{ matrix.board }}/STM32F103${{ matrix.board }}.hex
+          if-no-files-found: error
+
+  firmware-check:
+    name: 校验随仓库分发的预编译固件
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: MD5 校验
+        working-directory: firmware
+        run: md5sum -c MD5SUMS.txt

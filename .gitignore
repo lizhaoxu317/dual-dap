@@ -1,0 +1,23 @@
+# 构建产物
+Build/
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+*.d
+*.lst
+
+# 例外：随源码分发的预编译固件
+!firmware/*.bin
+!firmware/*.hex
+
+# 发布包 / 归档
+*.zip
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

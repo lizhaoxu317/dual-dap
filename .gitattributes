@@ -1,0 +1,26 @@
+# 统一换行，避免 Windows 上提交 CRLF 污染 shell 脚本与源码
+* text=auto eol=lf
+
+*.sh  text eol=lf
+*.c   text eol=lf
+*.h   text eol=lf
+*.s   text eol=lf
+*.ld  text eol=lf
+*.md  text eol=lf
+*.py  text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.hex text eol=lf
+
+# 随仓库分发的固件必须逐字节保持原样，否则 firmware/MD5SUMS.txt 校验会失败
+firmware/*.hex -text
+firmware/*.bin binary
+
+# 二进制：不做换行转换，diff 显示为 Binary
+*.bin  binary
+*.elf  binary
+*.o    binary
+*.a    binary
+*.zip  binary
+*.png  binary
+*.pdf  binary
