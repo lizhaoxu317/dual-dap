@@ -19,6 +19,8 @@
 - C8T6 用 SPI2 硬件移位输出 TCK/TDI/TDO，TMS 恒定时整字节移出；
   C6T6 无 SPI2，退回 GPIO 逐位翻转
 - 控制台提供 SPI Flash、JTAG/SVF、PMBus/I2C、GPIO、UART 桥、CRC、ADC 等命令
+  - PMBus/I2C 地址扫描范围 `0x03~0x77`
+  - `spi wr` 按 256 字节分页并回读校验
 - 参数页保存身份与配置，掉电不丢；控制台 `mode dap|alink` 或 1 秒内两次复位切换
 - 随仓库分发 C6T6 / C8T6 预编译固件，附 `firmware/MD5SUMS.txt`
 
