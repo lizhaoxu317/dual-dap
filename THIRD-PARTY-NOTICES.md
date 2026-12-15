@@ -24,6 +24,13 @@ Copyright (c) 2013-2022 ARM Limited。许可全文见 `LICENSES/Apache-2.0.txt`�
 
 Copyright (c) 2011-2013 STMicroelectronics。各文件头保留了原始版权声明。
 
+`BSP/usb/config/` 下的文件按来源分为两类，文件头已分别标注：
+
+| 文件 | 性质 | 许可 |
+| --- | --- | --- |
+| `hw_config.c/.h`、`usb_istr.c`、`usb_prop.c/.h`、`usb_pwr.c` | 在 ST 模板上直接修改的衍生作品 | 沿用 MCD-ST Liberty V2，**不适用 MIT** |
+| `usb_desc.c/.h`、`usb_endp.c`、`usb_cdc.c/.h`、`msc.c/.h` | 独立重写 | 本项目 MIT |
+
 主要义务：
 
 1. 该软件仅允许在 STMicroelectronics 微控制器上使用。本项目使用 STM32F103，符合。

@@ -1,8 +1,10 @@
 /*
  * USB 设备属性与请求处理
- * Copyright (C) 2026 lizhaoxu (@lizhaoxu317)
+ * 基于 STMicroelectronics STM32 USB-FS-Device 库修改
+ * 修改部分 Copyright (C) 2026 lizhaoxu (@lizhaoxu317)
  *
- * SPDX-License-Identifier: MIT
+ * 本文件是 ST 原文件的衍生作品，整体沿用下方 ST 许可（MCD-ST Liberty V2），
+ * 不属于本项目 MIT 许可覆盖的范围。
  */
 /**
   ******************************************************************************
